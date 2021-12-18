@@ -1,0 +1,23 @@
+## Log line for LogQL `{job="wakfu"}` looks like
+
+```
+ INFO 13:00:28,810 [AWT-EventQueue-0] (Ma:142) - [Game Log] Sánchez: +63,113 XP points.  Next level in: 787,227,089.
+```
+
+## Query
+```
+avg by(char) (                                                                 # seperate by label char
+  avg_over_time(                                                               # avg over one given range
+    {job="wakfu"}                                                              # only look on wakfu logs
+    |= " INFO "                                                                # filter lines containing INFO
+    |= " [Game Log] "                                                          # filter lines containing [Game Log]
+    |= " XP points.  Next level"                                               # filter lines containing XP related info
+    | pattern " INFO <_> [<_>] (<_>) - [<_>] <char>: +<xp> XP <_> in: <nl>."   # extract values and assign to labels
+    | label_format xp=`{{.xp | replace "," ""}}`                               # remove the comma from the value
+    | unwrap xp [$__interval]                                                  # return label xp value as query value
+  )
+) ```
+
+## Result
+
+result and label xp with avg by char over the given range (time)
