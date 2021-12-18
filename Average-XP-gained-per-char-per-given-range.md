@@ -6,7 +6,7 @@
 
 ## Query
 ```
-avg by(char) (                                                                 # seperate by label char
+avg by(char) (                                                                 # separated by label char
   avg_over_time(                                                               # avg over one given range
     {job="wakfu"}                                                              # only look on wakfu logs
     |= " INFO "                                                                # filter lines containing INFO
