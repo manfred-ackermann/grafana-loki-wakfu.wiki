@@ -1,4 +1,4 @@
-## Log line looks like
+## Log line for LogQL `{job="wakfu"}` looks like
 
 ```
  INFO 13:00:28,810 [AWT-EventQueue-0] (Ma:142) - [Game Log] Sánchez: +63,113 XP points.  Next level in: 787,227,089.
@@ -18,3 +18,7 @@ sum by(char) (                                                                 #
   )
 )
 ```
+
+## Result
+
+result and label xp with sum by char over the given range (time)
