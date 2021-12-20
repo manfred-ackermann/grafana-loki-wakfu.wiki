@@ -21,4 +21,7 @@ sum by(char) (                                                                 #
 
 ## Result
 
-result and label xp with sum by char over the given range (time)
+result (xp) and labels 
+- xp with sum
+- char
+over the given range (time)
